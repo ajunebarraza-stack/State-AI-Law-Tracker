@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State AI Law Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-badge">⚖</span>
+        <div>
+          <h1 class="site-title">State AI Law Tracker</h1>
+          <p class="site-sub">U.S. Artificial Intelligence Legislation Monitor</p>
+        </div>
+      </div>
+      <div class="update-status" id="updateStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Initializing...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-bar-wrap">
+    <div class="search-inner">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search laws by name, state, keyword…" />
+      <span class="search-count" id="searchCount"></span>
+    </div>
+  </div>
+
+  <!-- Main Tabs -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="by-state" role="tab">By State</button>
+    <button class="tab-btn" data-tab="by-issue" role="tab">By Issue Bucket</button>
+    <button class="tab-btn" data-tab="by-date" role="tab">By Effective Date</button>
+    <button class="tab-btn" data-tab="checker" role="tab">🔎 Compliance Checker</button>
+  </nav>
+
+  <!-- Tab Panels -->
+  <main class="main-content">
+
+    <!-- BY STATE -->
+    <section class="tab-panel active" id="tab-by-state">
+      <div id="stateGroups" class="groups-container"></div>
+    </section>
+
+    <!-- BY ISSUE -->
+    <section class="tab-panel" id="tab-by-issue">
+      <div id="issueGroups" class="groups-container"></div>
+    </section>
+
+    <!-- BY DATE -->
+    <section class="tab-panel" id="tab-by-date">
+      <div id="dateList" class="groups-container"></div>
+    </section>
+
+    <!-- COMPLIANCE CHECKER -->
+    <section class="tab-panel" id="tab-checker">
+      <div class="checker-wrap">
+        <div class="checker-header">
+          <h2>AI Tool Compliance Checker</h2>
+          <p>Enter your tool's name and description to see which state AI laws may apply to it.</p>
+        </div>
+        <div class="checker-form">
+          <div class="form-group">
+            <label for="toolName">Tool Name</label>
+            <input type="text" id="toolName" placeholder="e.g., HireBot 3000, MedDecide AI…" />
+          </div>
+          <div class="form-group">
+            <label for="toolDesc">Tool Description</label>
+            <textarea id="toolDesc" rows="5" placeholder="Describe what your tool does, how it makes decisions, what data it uses, and where it is deployed…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="apiKeyChecker">Anthropic API Key</label>
+            <input type="password" id="apiKeyChecker" placeholder="sk-ant-…" />
+            <small>Your key is never stored or transmitted beyond this page.</small>
+          </div>
+          <button class="btn-primary" id="checkBtn">Check Compliance →</button>
+        </div>
+        <div id="checkerResults" class="checker-results hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- API Key Modal for auto-update -->
+  <div class="modal-overlay hidden" id="apiModal">
+    <div class="modal-box">
+      <h3>Enable Live Updates</h3>
+      <p>Paste your Anthropic API key to allow the tracker to search for newly enacted state AI laws each time it loads.</p>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-…" />
+      <small>Your key is stored only in your browser's sessionStorage and is never sent anywhere except the Anthropic API.</small>
+      <div class="modal-btns">
+        <button class="btn-primary" id="saveApiKey">Enable Updates</button>
+        <button class="btn-ghost" id="skipApiKey">Skip for Now</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>State AI Law Tracker &mdash; Data sourced from IAPP, NCSL, Orrick, Baker Botts, and live web search. Not legal advice.</p>
+    <p class="footer-update" id="footerUpdate"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
